@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cozy Pastel Clover Palette */
+  --color-clover-bg: #E6F4EA;
+  --color-clover-bg-end: #D8F3DC;
+  --color-clover-card: #FAFDF9;
+  --color-clover-surface: #F0F9F2;
+  --color-clover-header: #B7E4C7;
+  --color-clover-header-deep: #95D5B2;
+  --color-clover-border: #1B4332;
+  --color-clover-outline: #264E36;
+  --color-clover-ink: #163322;
+  --color-clover-muted: #426652;
+
+  /* Vibrant Clover & Cozy Accents */
+  --color-clover-accent: #74C69D;
+  --color-clover-accent-bright: #52B788;
+  --color-clover-accent-deep: #40916C;
+  --color-clover-accent-soft: #B7E4C7;
+  --color-clover-sun: #FFD166;
+  --color-clover-coral: #F28482;
+
+  --font-display: "Fredoka", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-pixel: "VT323", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-clover-bg);
+    color: var(--color-clover-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    background-color: #E6F4EA;
+    /* Crisp 32x32 pixel-perfect 4-leaf clover meadow pattern (28% opacity, integer-scaled tile) */
+    background-image:
+      url('/assets/clover-cozy/clover-bg-tile.png'),
+      linear-gradient(180deg, #E6F4EA 0%, #D8F3DC 100%);
+    background-size: 224px 224px, 100% 100%;
+    background-attachment: fixed;
+    background-repeat: repeat, no-repeat;
+    image-rendering: pixelated;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+/* Cozy 16-bit 2-layer beveled frames */
+.pixel-panel {
+  border: 2.5px solid #1B4332;
+  border-radius: 12px;
+  background-color: #FAFDF9;
+  box-shadow:
+    inset 2px 2px 0px #FFFFFF,
+    inset -2px -2px 0px rgba(27, 67, 50, 0.08),
+    4px 4px 0px #1B4332;
+}
+
+.pixel-panel-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 2px 2px 0px #FFFFFF,
+    inset -2px -2px 0px rgba(27, 67, 50, 0.08),
+    6px 6px 0px #1B4332;
+}
+
+.pixel-panel-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px 0px #FFFFFF,
+    1px 1px 0px #1B4332;
+}
+
+.pixel-shadow {
+  box-shadow: 4px 4px 0px #1B4332;
+}
+
+.pixel-shadow-sm {
+  box-shadow: 2px 2px 0px #1B4332;
+}
+
+.pixel-bevel {
+  box-shadow:
+    inset 2px 2px 0px rgba(255, 255, 255, 0.9),
+    inset -2px -2px 0px rgba(27, 67, 50, 0.14),
+    3px 3px 0px #1B4332;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
